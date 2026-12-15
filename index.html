@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eveal — Case Study Product Manager · Gợi ý minh bạch & kiểm soát trên sàn TMĐT</title>
+<meta name="description" content="Case study Product Manager: eveal — lớp trải nghiệm minh bạch và kiểm soát gợi ý sản phẩm trên sàn thương mại điện tử.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#10264A; --navy-2:#1A3A72;
+  --blue:#1F6FEB; --blue-600:#2563EB; --blue-500:#3B82F6; --blue-100:#E6F0FE; --blue-50:#F2F7FF;
+  --teal:#0F9D8A; --teal-bg:#E4F7F4; --purple:#6D28D9;
+  --ink:#1B2B44; --muted:#5A6B87; --line:#E2EBF8; --bg:#F6F9FF; --card:#fff;
+  --green:#16A34A; --green-bg:#E9F8EF; --red:#DC2626; --red-bg:#FDECEC; --amber:#B45309; --amber-bg:#FEF4E4;
+  --radius:16px; --shadow:0 10px 30px rgba(16,38,74,.09); --shadow-sm:0 4px 14px rgba(16,38,74,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;line-height:1.25;color:var(--navy)}
+a{color:var(--blue-600);text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+section.alt{background:#fff}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;color:var(--navy);white-space:nowrap;font-size:17px}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.nav-links{display:flex;gap:4px;margin-left:auto;white-space:nowrap}
+.nav-links a{font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 12px;border-radius:999px}
+.nav-links a:hover{color:var(--blue-600);background:var(--blue-50)}
+.nav-tag{margin-left:auto;background:var(--teal-bg);color:var(--teal);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:759px){.nav-tag{display:none}}
+
+/* Hero */
+.hero{padding:72px 0 60px;background:linear-gradient(180deg,#E8F2FE 0%,var(--bg) 72%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--blue-600);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:800;margin:20px 0 16px;letter-spacing:-.5px}
+.hero h1 .accent{color:var(--blue-600)}
+.slogan{font-size:17px;color:var(--navy-2);font-weight:600;margin-bottom:12px}
+.hero p.lead{color:var(--muted);font-size:15.5px;max-width:540px}
+.meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0 0}
+.meta{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.meta .k{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.meta .v{font-family:'Plus Jakarta Sans';font-weight:700;color:var(--navy);font-size:14.5px;margin-top:3px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--navy-2);padding:6px 13px;border-radius:999px}
+
+/* Recommendation feed mock */
+.feed{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.feed-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#FBFDFF}
+.feed-bar i{width:9px;height:9px;border-radius:50%;background:#D7E3F5}
+.feed-bar i:first-child{background:#FCA5A5}.feed-bar i:nth-child(2){background:#FCD34D}.feed-bar i:nth-child(3){background:#86EFAC}
+.feed-bar span{margin-left:8px;font-size:12px;color:var(--muted);font-weight:600}
+.feed-body{padding:14px}
+.feed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.feed-head b{font-size:14px;color:var(--navy)}
+.feed-head small{font-size:11px;color:var(--muted)}
+.prod{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px;background:#fff}
+.prod .thumb{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#C9DCFB,#E6F0FE);flex:none;display:grid;place-items:center;color:var(--blue-600);font-size:18px}
+.prod .info{flex:1;min-width:0}
+.prod .t{font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod .p{font-size:12px;color:var(--blue-600);font-weight:700;margin-top:2px}
+.prod .acts{display:flex;gap:6px;flex:none}
+.icon-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--blue-50);display:grid;place-items:center;font-size:13px;color:var(--blue-600);font-weight:700}
+.reason-modal{margin:4px 4px 0;background:var(--blue-50);border:1px solid var(--blue-100);border-radius:12px;padding:12px 14px}
+.reason-modal h6{font-size:12.5px;color:var(--navy);margin-bottom:8px}
+.reason-modal li{list-style:none;font-size:12px;color:var(--ink);padding:5px 0 5px 18px;position:relative}
+.reason-modal li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.feed-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line)}
+.feed-foot small{font-size:12px;color:var(--muted)}
+.toggle{width:40px;height:22px;border-radius:999px;background:var(--teal);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+
+/* Section heads */
+.sec-head{margin-bottom:34px;max-width:780px}
+.sec-num{display:inline-flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;color:var(--blue-600);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.sec-num::before{content:"";width:28px;height:2px;background:var(--blue-500);border-radius:2px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:15.5px}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.card h3{font-size:17px;margin-bottom:10px}
+.card p,.card li{color:var(--muted);font-size:14.5px}
+.card ul{padding-left:18px;margin-top:8px}
+.card ul li{margin-bottom:6px}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--blue-100);display:grid;place-items:center;margin-bottom:14px;color:var(--blue-600)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.tag.g1{background:var(--blue-100);color:var(--blue-600)}
+.tag.g2{background:var(--teal-bg);color:var(--teal)}
+.tag.p1{background:#F1E9FE;color:var(--purple)}
+
+/* Quote */
+.quote{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#EAF2FF;border-radius:20px;padding:32px 36px;position:relative;overflow:hidden}
+.quote::before{content:"“";position:absolute;right:24px;top:-30px;font-family:'Plus Jakarta Sans';font-size:150px;opacity:.08;color:#fff}
+.quote p{font-size:16.5px;line-height:1.7}
+.quote .src{margin-top:14px;font-size:13px;color:#B9CDF0;font-weight:600}
+.quote.light{background:var(--blue-50);border:1px solid var(--blue-100);color:var(--navy)}
+.quote.light p{color:var(--navy);font-weight:500}
+
+/* Tables */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:14px 18px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--blue-50);font-family:'Plus Jakarta Sans';font-size:13px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+td .strong{color:var(--green);font-weight:600}
+td .weak{color:var(--red)}
+tr:last-child td{border-bottom:none}
+.vendor{font-weight:700;color:var(--navy)}
+
+/* Metrics */
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media(max-width:900px){.metric-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.metric-row{grid-template-columns:1fr}}
+.metric{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow-sm)}
+.metric .num{font-family:'Plus Jakarta Sans';font-size:26px;font-weight:800;color:var(--blue-600)}
+.metric .lbl{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* Decision */
+.decision{position:relative}
+.decision .badge{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+.badge.drop{background:var(--red-bg);color:var(--red)}
+.badge.pick{background:var(--green-bg);color:var(--green)}
+.badge.later{background:var(--amber-bg);color:var(--amber)}
+.decision.picked{border:1.5px solid var(--green);background:linear-gradient(180deg,#fff,#F4FCF7)}
+
+/* Flows */
+.flow-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.flow-steps span{background:var(--blue-50);border:1px solid var(--blue-100);color:var(--navy-2);font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px}
+.flow-steps span::after{content:" →";color:var(--blue-500);font-weight:700}
+.flow-steps span:last-child::after{content:""}
+
+/* Wireframes */
+.wire-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.wire-grid{grid-template-columns:1fr}}
+.wire{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+.wire .mock-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#FBFDFF}
+.wire .mock-bar i{width:9px;height:9px;border-radius:50%;background:#D7E3F5}
+.wire .mock-bar i:first-child{background:#FCA5A5}.wire .mock-bar i:nth-child(2){background:#FCD34D}.wire .mock-bar i:nth-child(3){background:#86EFAC}
+.wire .mock-bar span{margin-left:8px;font-size:12px;color:var(--muted);font-weight:600}
+.wire figcaption{padding:14px 18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.wire figcaption b{color:var(--navy);display:block;font-size:14px;margin-bottom:3px}
+.wire-body{padding:16px;background:#F8FBFF}
+.mini-feed .mrow{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:9px}
+.mini-feed .mthumb{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#C9DCFB,#E6F0FE);flex:none}
+.mini-feed .mline{height:7px;border-radius:5px;background:#E4EDF9;flex:1}
+.mini-feed .mline.short{width:45%}
+.mini-feed .micon{width:24px;height:24px;border-radius:7px;background:var(--blue-50);border:1px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:var(--blue-600);font-weight:700}
+.mini-modal{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:12px;padding:12px}
+.mini-modal h6{font-size:12px;color:var(--navy);margin-bottom:8px}
+.mini-modal .rl{display:flex;gap:8px;font-size:12px;color:var(--ink);padding:4px 0}
+.mini-modal .rl b{color:var(--teal)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.setting-row .lbl b{font-size:13px;color:var(--navy);display:block}
+.setting-row .lbl small{font-size:11px;color:var(--muted)}
+.hist-item{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:9px}
+.hist-item .hthumb{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#D9F1ED,#E4F7F4);flex:none}
+.hist-item .hinfo{flex:1}
+.hist-item .ht{font-size:12px;font-weight:600;color:var(--navy)}
+.hist-item .hs{font-size:11px;color:var(--muted)}
+.hist-item .x{font-size:11px;font-weight:700;color:var(--red);background:var(--red-bg);padding:4px 9px;border-radius:999px}
+.warn{margin-top:10px;font-size:11.5px;color:var(--amber);background:var(--amber-bg);border-radius:9px;padding:8px 11px}
+
+/* Timeline */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.phase{position:relative;margin-bottom:26px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm)}
+.phase::before{content:"";position:absolute;left:-29px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--blue-500);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue-100)}
+.phase.p2::before{background:var(--amber)}
+.phase.p3::before{background:var(--purple)}
+.phase .ph-tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600)}
+.phase.p2 .ph-tag{color:var(--amber)}
+.phase.p3 .ph-tag{color:var(--purple)}
+.phase h3{margin:8px 0 6px;font-size:18px}
+.phase .goal{color:var(--muted);font-size:14px;margin-bottom:12px}
+.phase ul{padding-left:18px}
+.phase ul li{margin-bottom:7px;font-size:14.5px;color:var(--ink)}
+.phase ul li b{color:var(--navy)}
+.gate{margin-top:12px;font-size:13px;background:var(--blue-50);border-radius:10px;padding:10px 14px;color:var(--navy-2)}
+
+.crit-good{border-left:4px solid var(--green)}
+.crit-bad{border-left:4px solid var(--red)}
+.crit-good h3{color:var(--green)}.crit-bad h3{color:var(--red)}
+
+/* PRD stories */
+.story{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.story .us{font-family:'Plus Jakarta Sans';font-weight:800;color:var(--blue-600);font-size:12.5px;letter-spacing:.05em}
+.story h4{font-size:15px;margin:8px 0 10px;line-height:1.45}
+.story ul{padding-left:17px}
+.story li{font-size:13.5px;color:var(--muted);margin-bottom:5px}
+.feat-card h4{font-size:15.5px;margin-bottom:8px}
+.feat-card .rule{font-size:13px;color:var(--muted)}
+.feat-card .rule b{color:var(--navy)}
+
+.notice{display:flex;gap:14px;align-items:flex-start;background:var(--amber-bg);border:1px solid #FBD9A3;color:var(--amber);border-radius:14px;padding:18px 22px;margin-bottom:28px;font-size:14.5px}
+.notice b{color:var(--amber)}
+
+footer{background:var(--navy);color:#B9CDF0;padding:44px 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+footer .brand{color:#fff}
+footer p{font-size:13px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="logo">ev</span><span>eveal</span></div>
+    <div class="nav-links">
+      <a href="#context">Bối cảnh</a>
+      <a href="#research">Nghiên cứu</a>
+      <a href="#goals">Mục tiêu</a>
+      <a href="#solution">Giải pháp</a>
+      <a href="#testing">Kiểm thử</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#learnings">Bài học</a>
+      <a href="#prd">PRD</a>
+    </div>
+    <span class="nav-tag">PM · TMĐT</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Product Manager · Case Study · Sàn thương mại điện tử</span>
+      <h1>eveal <span class="accent">—</span> Gợi ý minh bạch <span class="accent">&amp;</span> nằm trong tay người dùng</h1>
+      <p class="slogan">“Gợi ý thông minh, minh bạch và nằm trong tay người dùng.”</p>
+      <p class="lead">Lớp trải nghiệm giải thích <b>vì sao sản phẩm được gợi ý</b>, cho ẩn sản phẩm đã mua / không quan tâm, và trang riêng xem – xóa dữ liệu cá nhân hóa: giữ lại giá trị gợi ý, trao quyền kiểm soát cho người mua.</p>
+      <div class="meta-grid">
+        <div class="meta"><div class="k">Vai trò</div><div class="v">Product Manager</div></div>
+        <div class="meta"><div class="k">Thời lượng</div><div class="v">12 tuần · MVP Tuần 1–8</div></div>
+        <div class="meta"><div class="k">Loại hình</div><div class="v">Case study cá nhân · số liệu minh họa</div></div>
+        <div class="meta"><div class="k">Người dùng</div><div class="v">Người mua online 18–40 tuổi</div></div>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">Lý do gợi ý</span>
+        <span class="chip">Ẩn “Đã mua / Không quan tâm”</span>
+        <span class="chip">Quản lý gợi ý của tôi</span>
+        <span class="chip">Xem &amp; xóa lịch sử</span>
+        <span class="chip">Bật / tắt cá nhân hóa</span>
+      </div>
+    </div>
+
+    <div class="feed reveal">
+      <div class="feed-bar"><i></i><i></i><i></i><span>Ứng dụng sàn TMĐT — Khối “Đề xuất cho bạn”</span></div>
+      <div class="feed-body">
+        <div class="feed-head"><b>Đề xuất cho bạn</b><small>Cá nhân hóa: Bật</small></div>
+        <div class="prod">
+          <span class="thumb">🎧</span>
+          <span class="info"><div class="t">Tai nghe Bluetooth không dây Pro</div><div class="p">299.000₫</div></span>
+          <span class="acts"><span class="icon-btn">?</span><span class="icon-btn">⋯</span></span>
+        </div>
+        <div class="prod">
+          <span class="thumb">👟</span>
+          <span class="info"><div class="t">Giày chạy bộ êm ái size 42</div><div class="p">459.000₫</div></span>
+          <span class="acts"><span class="icon-btn">?</span><span class="icon-btn">⋯</span></span>
+        </div>
+        <div class="reason-modal">
+          <h6>Vì sao bạn thấy sản phẩm này?</h6>
+          <ul>
+            <li>Bạn đã xem sản phẩm tương tự 2 ngày trước</li>
+            <li>Bạn đã tìm kiếm từ khóa “tai nghe bluetooth”</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feed-foot">
+        <small>Quản lý gợi ý của tôi · Quyền riêng tư</small>
+        <span class="toggle"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="context">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01 · Bối cảnh &amp; Bài toán</span>
+      <h2>Người dùng thích gợi ý — nhưng không hiểu và không kiểm soát được nó</h2>
+      <p>Các sàn TMĐT đầu tư mạnh vào thuật toán tăng CTR, nhưng gần như chưa nền tảng nào đầu tư vào lớp minh bạch về cơ chế gợi ý và quyền kiểm soát của người dùng.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <span class="tag g1">Nhóm 18–25 · Sinh viên &amp; người đi làm trẻ</span>
+        <h3>Nhạy cảm xu hướng nội dung</h3>
+        <ul>
+          <li>Mua sắm theo nội dung xem được, đánh giá cao sự tiện lợi của gợi ý.</li>
+          <li>Dễ tò mò nhưng cũng nhanh khó chịu khi bị lặp lại hoặc “bám theo” sau khi mua.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="tag g2">Nhóm 26–40 · Mua sắm có chủ đích</span>
+        <h3>Nhạy cảm quyền riêng tư &amp; chi tiêu lặp lại</h3>
+        <ul>
+          <li>Mua theo nhu cầu rõ ràng, giữ thói quen lặp lại định kỳ.</li>
+          <li>Các số liệu khảo sát cho thấy nhóm này bất an về dữ liệu cá nhân hơn hẳn.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote reveal" style="margin-top:22px">
+      <p>“85% người mua online 18–40 tuổi không hiểu vì sao sản phẩm xuất hiện; 76% khó chịu khi sản phẩm đã mua vẫn liên tục được gợi ý lại; và không có kênh nào để xem hay xóa dữ liệu cá nhân hóa. Họ mất niềm tin, tắt hẳn cá nhân hóa hoặc giảm tương tác với khối gợi ý — tổn thất cho cả trải nghiệm người dùng lẫn hiệu quả kinh doanh (CTR, thời gian phiên, dữ liệu tối ưu thuật toán) của nền tảng.”</p>
+      <div class="src">Problem Statement — eveal</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:22px">
+      <div class="card reveal">
+        <div class="ic">👤</div>
+        <h3>Tác động đến người dùng</h3>
+        <ul>
+          <li>Không hiểu cơ chế gợi ý → cảm giác bị theo dõi, nghi ngờ quyền riêng tư.</li>
+          <li>Sản phẩm đã mua hiển thị lặp lại, lãng phí thời gian cuộn.</li>
+          <li>Không có quyền can thiệp → mất kiểm soát, chủ động rời khỏi khối gợi ý.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic">📈</div>
+        <h3>Tác động kinh doanh</h3>
+        <ul>
+          <li>Tắt hẳn cá nhân hóa làm mất kênh khám phá và doanh thu từ gợi ý.</li>
+          <li>CTR và thời gian phiên giảm; mất dữ liệu phản hồi để huấn luyện mô hình.</li>
+          <li>Rủi ro tuân thủ theo quy định bảo vệ dữ liệu cá nhân tại Việt Nam; thiếu lòng tin làm giảm chuyển đổi và giữ chân dài hạn.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote light reveal" style="margin-top:22px">
+      <p><b>Giả thuyết:</b> Nếu xây dựng lớp minh bạch và kiểm soát (giải thích lý do gợi ý; cho ẩn sản phẩm đã mua / không quan tâm; cho xem và xóa dữ liệu cá nhân hóa), người dùng sẽ tiếp tục dùng gợi ý thay vì tắt hẳn, chủ động điều chỉnh và tin tưởng hơn — giúp <b>CTR gợi ý không giảm quá 5%</b>, <b>tỷ lệ tắt cá nhân hóa dưới 3%</b>, và điểm hài lòng gợi ý tăng từ <b>3.2 lên ít nhất 4.0/5</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02 · Nghiên cứu &amp; Bằng chứng</span>
+      <h2>Không ai muốn bỏ gợi ý — họ muốn kiểm soát nó</h2>
+      <p>Phỏng vấn định tính kết hợp khảo sát và phân tích năm đối thủ để xác định khoảng trống: minh bạch và quyền kiểm soát.</p>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric"><div class="num">8</div><div class="lbl">Người phỏng vấn định tính</div></div>
+      <div class="metric"><div class="num">120</div><div class="lbl">Người khảo sát định lượng</div></div>
+      <div class="metric"><div class="num">3</div><div class="lbl">Insight cốt lõi</div></div>
+      <div class="metric"><div class="num">5</div><div class="lbl">Nền tảng đối thủ phân tích</div></div>
+    </div>
+
+    <div class="grid-3" style="margin-top:22px">
+      <div class="card reveal">
+        <p style="font-style:italic;color:var(--navy)">“Gợi ý khá đúng nhu cầu của tôi, khoảng 9 trên 10 lần. Nhưng đôi khi tôi tự hỏi: tại sao ứng dụng lại biết tôi thích sản phẩm này nhỉ?”</p>
+        <div class="src" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--blue-600)">— Người tham gia 1</div>
+      </div>
+      <div class="card reveal">
+        <p style="font-style:italic;color:var(--navy)">“Sau khi đặt hàng xong, hệ thống nên gợi ý phụ kiện hoặc sản phẩm liên quan, đừng cứ lặp lại cái tôi vừa mua. Thật sự phiền toái.”</p>
+        <div class="src" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--blue-600)">— Người tham gia 7</div>
+      </div>
+      <div class="card reveal">
+        <p style="font-style:italic;color:var(--navy)">“Tôi không muốn tắt hoàn toàn gợi ý vì nó rất tiện. Tôi chỉ muốn kiểm soát được nó thôi — ẩn cái không cần, biết tại sao cái này xuất hiện.”</p>
+        <div class="src" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--blue-600)">— Người tham gia 8</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card reveal">
+        <span class="tag g2">Insight 1 · 89%</span>
+        <h3>Không ai muốn bỏ gợi ý</h3>
+        <p>89% đánh giá cao tiện lợi của gợi ý và không muốn tắt hẳn. Nhu cầu cốt lõi là <b>kiểm soát</b>, không phải loại bỏ.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag g2">Insight 2 · 56%</span>
+        <h3>Nỗi đau dễ thấy nhất: gợi ý lại hàng đã mua</h3>
+        <p>56% phiền khi sản phẩm đã mua vẫn liên tục xuất hiện — điểm ma sát có thể xử lý ngay trên giao diện.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag g2">Insight 3 · 65%</span>
+        <h3>Thiếu minh bạch → thiếu lòng tin</h3>
+        <p>65% không hiểu cơ chế gợi ý; muốn được xem, xét và điều chỉnh dữ liệu mà hệ thống đang dùng về mình.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 14px;font-size:18px">Phân tích đối thủ cạnh tranh</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Sàn TMĐT</th><th>Điểm mạnh hiện có</th><th>Hạn chế — Cơ hội cho eveal</th></tr></thead>
+        <tbody>
+          <tr><td class="vendor">Shopee</td><td><span class="strong">Gợi ý đa dạng theo hành vi xem/mua</span></td><td><span class="weak">Không giải thích lý do gợi ý; không có nút “Đã mua”; không quản lý dữ liệu cá nhân hóa</span></td></tr>
+          <tr><td class="vendor">TikTok Shop</td><td><span class="strong">Gợi ý tự nhiên theo nội dung đang xem</span></td><td><span class="weak">Duy trì vòng lặp chủ đề; không có cách đặt lại sở thích</span></td></tr>
+          <tr><td class="vendor">Lazada</td><td><span class="strong">Gợi ý sản phẩm tương tự khá chính xác</span></td><td><span class="weak">Không minh bạch cơ chế; không cho phép điều chỉnh gợi ý</span></td></tr>
+          <tr><td class="vendor">Tiki</td><td><span class="strong">Gợi ý phụ kiện sau mua hợp lý</span></td><td><span class="weak">Thiếu minh bạch về dữ liệu đang sử dụng</span></td></tr>
+          <tr><td class="vendor">Amazon</td><td><span class="strong">Gợi ý theo ngữ cảnh tốt nhất hiện có</span></td><td><span class="weak">Có giải thích lý do nhưng chưa cho xóa lịch sử cụ thể dễ dàng</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quote light reveal" style="margin-top:20px">
+      <p>🎯 <b>Khoảng trống thị trường:</b> tất cả nền tảng đều đầu tư vào thuật toán để tăng hiệu quả kinh doanh, nhưng chưa ai giải quyết trọn vẹn tính minh bạch và quyền kiểm soát cho người dùng.</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card reveal">
+        <h3>⚙️ Ràng buộc</h3>
+        <ul>
+          <li><b>Thời gian:</b> MVP 8 tuần; chỉ xây lớp giao diện và kiểm soát, không tối ưu lại thuật toán lõi.</li>
+          <li><b>Công nghệ:</b> tận dụng pipeline gợi ý và dữ liệu hành vi sẵn có; phát hành qua feature flag; không đổi mô hình giai đoạn này.</li>
+          <li><b>Nguồn lực giả định:</b> 1 PM, 1 UI/UX, 2 Frontend, 1 Backend, 1 QA.</li>
+          <li><b>Pháp lý:</b> tuân thủ quy định bảo vệ dữ liệu cá nhân Việt Nam; thông báo rõ mục đích sử dụng dữ liệu.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>🔍 Giả định cần kiểm chứng</h3>
+        <ul>
+          <li>Người dùng tìm được điều khiển trong tối đa 3 thao tác từ trang chủ hoặc menu tài khoản.</li>
+          <li>Minh bạch tăng lòng tin mà không làm giảm CTR; kiểm chứng bằng A/B test ở giai đoạn sau.</li>
+          <li>Dữ liệu lịch sử xem/tìm kiếm đủ để dựng nội dung “lý do gợi ý”.</li>
+          <li>Đa số muốn kiểm soát chứ không loại bỏ gợi ý — đã được 89% khảo sát ủng hộ.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="goals">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03 · Mục tiêu &amp; Chỉ số thành công</span>
+      <h2>Đo bằng cả hành vi kiểm soát lẫn kết quả kinh doanh</h2>
+      <p>Tách rõ chỉ số Leading (dẫn dắt) và Lagging (kết quả), với ngưỡng Go / No-Go cho mỗi giai đoạn.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>👤 Mục tiêu cho người dùng</h3>
+        <p>Hiểu vì sao một sản phẩm được gợi ý; ẩn được sản phẩm không cần trong một thao tác; xem hoặc xóa được dữ liệu cá nhân hóa trong tối đa ba thao tác — <b>mà không phải tắt hẳn gợi ý</b>.</p>
+      </div>
+      <div class="card reveal">
+        <h3>💼 Mục tiêu kinh doanh</h3>
+        <p>Duy trì hiệu quả kênh gợi ý (CTR, thời gian phiên) trong khi giảm hành vi tắt hẳn cá nhân hóa; gia tăng lòng tin và đáp ứng kỳ vọng tuân thủ quyền riêng tư.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 14px;font-size:18px">Leading &amp; Lagging với ngưỡng MVP</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Loại</th><th>Chỉ số</th><th>Cách tính</th><th>Mục tiêu MVP</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag g1">Leading</span></td><td class="vendor">Tỷ lệ bấm xem lý do gợi ý</td><td>Lượt bấm biểu tượng lý do ÷ tổng lượt xem khối gợi ý</td><td><span class="strong">≥ 8%</span></td></tr>
+          <tr><td><span class="tag g1">Leading</span></td><td class="vendor">Tỷ lệ dùng “Đã mua / Không quan tâm”</td><td>Lượt thao tác ÷ tổng sản phẩm đã mua hiển thị</td><td><span class="strong">≥ 15%</span></td></tr>
+          <tr><td><span class="tag g1">Leading</span></td><td class="vendor">Truy cập trang Quản lý gợi ý</td><td>Người xem trang ÷ tổng người dùng hoạt động</td><td><span class="strong">≥ 5%</span></td></tr>
+          <tr><td><span class="tag g1">Leading</span></td><td class="vendor">Tỷ lệ xóa lịch sử cá nhân hóa</td><td>Người thực hiện xóa ÷ người đã xem trang lịch sử</td><td><span class="strong">≥ 10%</span></td></tr>
+          <tr><td><span class="tag p1">Lagging</span></td><td class="vendor">Điểm hài lòng gợi ý (1–5 sao)</td><td>Khảo sát nhanh sau tương tác</td><td><span class="strong">3.2 → ≥ 4.0/5</span></td></tr>
+          <tr><td><span class="tag p1">Lagging</span></td><td class="vendor">Tỷ lệ hiểu rõ vì sao được gợi ý</td><td>Khảo sát sau khi ra mắt MVP</td><td><span class="strong">15% → ≥ 60%</span></td></tr>
+          <tr><td><span class="tag p1">Lagging</span></td><td class="vendor">Tỷ lệ tắt hoàn toàn cá nhân hóa</td><td>Người chọn tắt ÷ tổng người dùng</td><td><span class="strong">&lt; 3%</span></td></tr>
+          <tr><td><span class="tag p1">Lagging</span></td><td class="vendor">CTR khối gợi ý</td><td>Lượt bấm sản phẩm ÷ lượt xem khối gợi ý</td><td><span class="strong">Giảm ≤ 5% so với baseline</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal" style="margin-top:12px;color:var(--muted);font-size:14px">Nguyên tắc đo lường: tính năng thành công không chỉ khi người dùng bấm vào, mà khi họ <b>dùng điều khiển và vẫn tiếp tục tương tác</b> với gợi ý.</p>
+
+    <div class="grid-2" style="margin-top:22px">
+      <div class="card crit-good reveal">
+        <h3>✅ Go — Thành công</h3>
+        <ul>
+          <p style="margin-bottom:8px">Cả bốn chỉ số Leading đạt ngưỡng mục tiêu; điểm hài lòng ≥ 3.8/5; tỷ lệ “hiểu rõ lý do” ≥ 55%.</p>
+          <li>CTR giảm không quá 5%; thời gian phiên trung bình không giảm.</li>
+          <li>Tỷ lệ tắt hoàn toàn cá nhân hóa &lt; 3%.</li>
+          <li>Tỷ lệ tác vụ thành công trong usability test ≥ 80%.</li>
+        </ul>
+      </div>
+      <div class="card crit-bad reveal">
+        <h3>❌ No-Go — Thất bại</h3>
+        <ul>
+          <p style="margin-bottom:8px">Bấm lý do &lt; 4% hoặc dùng điều khiển &lt; 8% → người dùng không thấy giá trị.</p>
+          <li>Điểm hài lòng không cải thiện so với baseline 3.2.</li>
+          <li>CTR giảm hơn 10%; tắt cá nhân hóa trên 8%.</li>
+          <li>Kết quả: dừng mở rộng, phỏng vấn lại, điều chỉnh định vị và bố cục trước Giai đoạn 2.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="solution" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04 · Giải pháp &amp; Quyết định ưu tiên</span>
+      <h2>Chọn lớp minh bạch &amp; kiểm soát thay vì chạy đua thuật toán</h2>
+      <p>Bốn phương án được cân nhắc; phương án C trả lời trực tiếp hai nỗi đau cấp thiết với chi phí thấp và kiểm chứng nhanh.</p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Phương án</th><th>Mô tả</th><th>Quyết định</th><th>Lý do</th></tr></thead>
+        <tbody>
+          <tr><td class="vendor">A · Tối ưu thuật toán chính xác hơn</td><td>Đầu tư dữ liệu cải thiện mô hình dự đoán sở thích</td><td><span class="weak">Loại bỏ</span></td><td>Chu kỳ dài, nguồn lực lớn; không trực tiếp giải minh bạch/kiểm soát; vượt phạm vi 8 tuần</td></tr>
+          <tr><td class="vendor">B · Cho tắt hẳn / ẩn cả khối gợi ý</td><td>Nút tắt toàn bộ khối đề xuất</td><td><span class="weak">Loại bỏ</span></td><td>89% không muốn tắt hẳn; phá giá trị tiện lợi và doanh thu khám phá; chỉ là chạy trốn vấn đề</td></tr>
+          <tr><td class="vendor">C · Lớp minh bạch &amp; kiểm soát</td><td>Giải thích lý do; ẩn sản phẩm không phù hợp; trang quản lý và xóa dữ liệu cá nhân hóa</td><td><span class="strong">Chọn — MVP</span></td><td>Giải quyết trực tiếp hai nỗi đau cấp thiết; chi phí thấp; kiểm chứng nhanh; không phụ thuộc đổi mô hình</td></tr>
+          <tr><td class="vendor">D · Bảng điều khiển quyền riêng tư toàn diện</td><td>Xuất dữ liệu, yêu cầu xóa tài khoản, tùy chọn theo nguồn dữ liệu</td><td><span class="weak">Hoãn — Giai đoạn 3</span></td><td>Quá rộng cho MVP; phụ thuộc hạ tầng dữ liệu và quy trình pháp lý; tách sau khi giả thuyết lõi được xác nhận</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:30px 0 14px;font-size:18px">Danh sách tính năng MVP theo MoSCoW</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Ưu tiên</th><th>Tính năng</th><th>Mô tả ngắn</th><th>Giải quyết nỗi đau</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag g2">P0 · Must</span></td><td class="vendor">Biểu tượng giải thích lý do gợi ý</td><td>Bấm mở modal hiển thị lý do gợi ý, không tải lại trang</td><td>Không hiểu vì sao sản phẩm xuất hiện</td></tr>
+          <tr><td><span class="tag g2">P0 · Must</span></td><td class="vendor">Nút “Đã mua / Không quan tâm”</td><td>Bấm ẩn sản phẩm không cần khỏi gợi ý; hoàn tác 10 phút</td><td>Sản phẩm đã mua vẫn liên tục hiển thị</td></tr>
+          <tr><td><span class="tag g2">P0 · Must</span></td><td class="vendor">Trang “Quản lý gợi ý của tôi”</td><td>Xem ba loại dữ liệu hệ thống đang sử dụng</td><td>Không biết thông tin nào được thu thập</td></tr>
+          <tr><td><span class="tag g2">P0 · Must</span></td><td class="vendor">Xem và xóa lịch sử cá nhân hóa</td><td>Xem/xóa từng mục hoặc toàn bộ lịch sử theo loại</td><td>Cảm giác bị theo dõi, muốn đặt lại sở thích</td></tr>
+          <tr><td><span class="tag g1">P1 · Should</span></td><td class="vendor">Bật / tắt cá nhân hóa</td><td>Tạm thời chuyển sang gợi ý theo xu hướng chung</td><td>Những lúc không muốn đề xuất cá nhân</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card reveal" style="margin-top:16px;border-left:4px solid var(--red)">
+      <h3 style="color:var(--red)">Không đưa vào MVP</h3>
+      <ul>
+        <li>Báo cáo thống kê chi tiết và biểu đồ phân tích xu hướng</li>
+        <li>Cài đặt mức độ cá nhân hóa theo từng danh mục</li>
+        <li>Cải tiến thuật toán gợi ý lõi; đa ngôn ngữ cho nội dung giải thích lý do ở giai đoạn đầu</li>
+      </ul>
+      <p style="margin-top:10px"><b>Lý do:</b> chưa chắc chắn cấp thiết, cần kiểm chứng MVP trước; các hạng mục giữ lại cho roadmap giai đoạn sau.</p>
+    </div>
+
+    <h3 style="margin:30px 0 14px;font-size:18px">Bốn luồng người dùng chính</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>1 · Xem lý do gợi ý</h3>
+        <div class="flow-steps"><span>Trang chủ · khối “Đề xuất cho bạn”</span><span>Bấm biểu tượng lý do trên thẻ</span><span>Modal mở 1–2 lý do</span><span>Đóng bằng nút / ngoài / Esc</span></div>
+      </div>
+      <div class="card reveal">
+        <h3>2 · Đánh dấu Đã mua / Không quan tâm</h3>
+        <div class="flow-steps"><span>Thấy sản phẩm không cần</span><span>Menu hành động trên thẻ</span><span>Chọn Đã mua / Không quan tâm</span><span>Ẩn ngay · thông báo · hoàn tác 10 phút</span></div>
+      </div>
+      <div class="card reveal">
+        <h3>3 · Truy cập trang Quản lý gợi ý</h3>
+        <div class="flow-steps"><span>Tài khoản của tôi</span><span>Quản lý gợi ý của tôi</span><span>Công tắc cá nhân hóa + 3 loại dữ liệu</span><span>Xem chi tiết · xóa theo loại</span></div>
+      </div>
+      <div class="card reveal">
+        <h3>4 · Bật / tắt cá nhân hóa</h3>
+        <div class="flow-steps"><span>Trang Quản lý gợi ý</span><span>Chuyển công tắc · đọc cảnh báo</span><span>Xác nhận · sang xu hướng chung</span><span>Bật lại bất cứ lúc nào</span></div>
+      </div>
+    </div>
+    <p class="reveal" style="margin-top:14px;color:var(--muted);font-size:14px">Nguyên tắc thiết kế: mọi hành động kiểm soát trong tối đa 2–3 thao tác; hành động xóa có xác nhận và giới hạn tần suất; modal không tải lại trang để giảm ma sát.</p>
+
+    <h3 style="margin:32px 0 16px;font-size:18px">Wireframe bốn màn hình chính</h3>
+    <div class="wire-grid">
+      <figure class="wire reveal">
+        <div class="mock-bar"><i></i><i></i><i></i><span>1 · Trang chủ — Khối “Đề xuất cho bạn”</span></div>
+        <div class="wire-body mini-feed">
+          <div class="mrow"><span class="mthumb"></span><span class="mline"></span><span class="micon">?</span><span class="micon">⋯</span></div>
+          <div class="mrow"><span class="mthumb"></span><span class="mline short"></span><span class="micon">?</span><span class="micon">⋯</span></div>
+          <div class="mrow"><span class="mthumb"></span><span class="mline"></span><span class="micon">?</span><span class="micon">⋯</span></div>
+        </div>
+        <figcaption><b>Màn hình 1 — Khối gợi ý</b>Biểu tượng lý do và menu hành động ở góc phải mỗi thẻ; chỉ hiện trên sản phẩm do hệ thống gợi ý, không hiện với tìm kiếm trực tiếp hay duyệt danh mục thủ công.</figcaption>
+      </figure>
+
+      <figure class="wire reveal">
+        <div class="mock-bar"><i></i><i></i><i></i><span>2 · Modal giải thích lý do</span></div>
+        <div class="wire-body">
+          <div class="mini-modal">
+            <h6>Vì sao bạn thấy sản phẩm này?</h6>
+            <div class="rl"><b>1.</b> Bạn đã xem sản phẩm tương tự</div>
+            <div class="rl"><b>2.</b> Bạn đã tìm kiếm từ khóa liên quan</div>
+            <div class="rl"><b>3.</b> 2.300 người khác cũng xem sản phẩm này</div>
+          </div>
+          <div class="warn">Không có dữ liệu cá nhân: “Dựa trên xu hướng mua sắm phổ biến trong danh mục này.” Tối đa 2 lý do mạnh nhất mỗi lần mở.</div>
+        </div>
+        <figcaption><b>Màn hình 2 — Modal lý do</b>Mở nhẹ, không tải lại trang; đóng bằng nút Đóng, vùng ngoài hoặc phím Esc; thứ tự lý do: đã xem tương tự → đã tìm từ khóa → hành vi người khác → xu hướng chung.</figcaption>
+      </figure>
+
+      <figure class="wire reveal">
+        <div class="mock-bar"><i></i><i></i><i></i><span>3 · Trang “Quản lý gợi ý của tôi”</span></div>
+        <div class="wire-body">
+          <div class="setting-row"><span class="lbl"><b>Cá nhân hóa gợi ý</b><small>Dùng lịch sử xem, tìm kiếm của bạn</small></span><span class="toggle"></span></div>
+          <div class="setting-row"><span class="lbl"><b>Lịch sử xem</b><small>Cập nhật gần nhất: hôm nay</small></span><span class="micon">Xem chi tiết</span></div>
+          <div class="setting-row"><span class="lbl"><b>Lịch sử tìm kiếm</b><small>Cập nhật gần nhất: 2 ngày trước</small></span><span class="micon">Xem chi tiết</span></div>
+          <div class="setting-row"><span class="lbl"><b>Danh mục quan tâm</b><small>Thể loại bạn thường xem</small></span><span class="micon">Xem chi tiết</span></div>
+        </div>
+        <figcaption><b>Màn hình 3 — Trang quản lý</b>Công tắc bật/tắt kèm giải thích ngắn; ba loại dữ liệu; chỉ truy cập khi đã đăng nhập, khách vãng lai chuyển hướng sang đăng nhập.</figcaption>
+      </figure>
+
+      <figure class="wire reveal">
+        <div class="mock-bar"><i></i><i></i><i></i><span>4 · Chi tiết lịch sử cá nhân hóa</span></div>
+        <div class="wire-body">
+          <div class="hist-item"><span class="hthumb"></span><span class="hinfo"><div class="ht">Tai nghe Pro X</div><div class="hs">Đã xem · 14:20 hôm nay</div></span><span class="x">Xóa</span></div>
+          <div class="hist-item"><span class="hthumb"></span><span class="hinfo"><div class="ht">“giày chạy bộ size 42”</div><div class="hs">Tìm kiếm · 09:12 hôm qua</div></span><span class="x">Xóa</span></div>
+          <div class="hist-item"><span class="hthumb"></span><span class="hinfo"><div class="ht">Áo khoác gió</div><div class="hs">Đã xem · 3 ngày trước</div></span><span class="x">Xóa</span></div>
+          <div class="warn">Xóa toàn bộ lịch sử xem / tìm kiếm: cảnh báo hai bước, dữ liệu xóa vĩnh viễn, không khôi phục.</div>
+        </div>
+        <figcaption><b>Màn hình 4 — Lịch sử cá nhân hóa</b>Tối đa 50 mục mới nhất trên đầu; mỗi mục gồm ảnh nhỏ, tên/từ khóa, thời gian, nút xóa; không ảnh hưởng lịch sử đơn hàng và hóa đơn.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="testing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05 · Kế hoạch kiểm chứng &amp; Kiểm thử</span>
+      <h2>Kiểm chứng ba giả thuyết bằng test thật và A/B test</h2>
+    </div>
+
+    <div class="notice reveal">
+      <span>⚠️</span>
+      <div><b>Lưu ý:</b> Đây là kế hoạch kiểm thử dự kiến cho case study cá nhân, chưa thực hiện trên người dùng thật; các ngưỡng mục tiêu là đề xuất để đánh giá Go/No-Go khi triển khai.</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal"><h3>H1 · Minh bạch tạo lòng tin</h3><p>Người dùng hiểu lý do gợi ý sẽ tin tưởng và tiếp tục tương tác nhiều hơn nhóm không có giải thích.</p></div>
+      <div class="card reveal"><h3>H2 · Kiểm soát thay vì loại bỏ</h3><p>Có công cụ ẩn và xóa, người dùng chọn điều chỉnh gợi ý chứ không tắt hẳn cá nhân hóa.</p></div>
+      <div class="card reveal"><h3>H3 · Không đánh đổi hiệu quả</h3><p>Lớp kiểm soát không làm giảm quá 5% CTR khối gợi ý so với baseline.</p></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>👥 Đối tượng</h3>
+        <ul>
+          <li><b>15–20 người dùng cuối:</b> 8–10 người nhóm 18–25 và 7–10 người nhóm 26–40, mua online ít nhất 2 lần/tháng.</li>
+          <li><b>5 stakeholder nội bộ:</b> Backend, Frontend, Data Science, Chăm sóc khách hàng, Phân tích nghiệp vụ.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>🧪 Bốn phương pháp</h3>
+        <ul>
+          <li><b>Usability test</b> 5 tác vụ chính trên prototype high-fidelity, think-aloud; ghi tỷ lệ thành công và thời gian.</li>
+          <li><b>SUS</b> sau phiên test, mục tiêu ≥ 75 điểm.</li>
+          <li><b>A/B test giả lập</b> ở Giai đoạn 2: nhóm A có tính năng, nhóm B chứng; đo Leading.</li>
+          <li><b>Phỏng vấn 1:1</b> 30 phút sau test, tổng hợp affinity map; khảo sát cảm nhận quyền riêng tư 1–5 sao.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 14px;font-size:18px">Tiêu chí đánh giá theo từng nhiệm vụ</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Nhiệm vụ kiểm thử</th><th>Phương pháp</th><th>Ngưỡng đạt (Pass)</th><th>Hành động nếu không đạt</th></tr></thead>
+        <tbody>
+          <tr><td class="vendor">Tìm và mở được lý do gợi ý</td><td>Usability test</td><td><span class="strong">Thành công ≥ 85%; tối đa 2 thao tác</span></td><td>Di chuyển/đổi biểu tượng; thêm tooltip hướng dẫn</td></tr>
+          <tr><td class="vendor">Ẩn được “Đã mua / Không quan tâm”</td><td>Usability test</td><td><span class="strong">Thành công ≥ 80%</span></td><td>Tối ưu menu hành động; đưa thao tác nổi bật hơn</td></tr>
+          <tr><td class="vendor">Truy cập và xóa được lịch sử cá nhân hóa</td><td>Usability test + SUS</td><td><span class="strong">SUS ≥ 75; thành công ≥ 80%</span></td><td>Rút gọn đường dẫn; tối ưu bố cục trang quản lý</td></tr>
+          <tr><td class="vendor">Mức độ tin tưởng &amp; hiểu lý do</td><td>Khảo sát 1–5 sao + A/B test</td><td><span class="strong">≥ 4.0/5; “hiểu rõ” ≥ 60%</span></td><td>Bổ sung loại lý do; đơn giản ngôn ngữ giải thích</td></tr>
+          <tr><td class="vendor">Hiệu quả kinh doanh không suy giảm</td><td>A/B test Giai đoạn 2</td><td><span class="strong">CTR giảm ≤ 5%; tắt cá nhân hóa &lt; 3%</span></td><td>Tái cân bằng tần suất hiển thị điều khiển và thuật ngữ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:28px 0 14px;font-size:18px">Lịch trình kiểm thử trong MVP</h3>
+    <div class="grid-4">
+      <div class="card reveal"><h3>Tuần 4–5</h3><p>Chuẩn bị prototype high-fidelity, kịch bản test, tuyển người dùng.</p></div>
+      <div class="card reveal"><h3>Tuần 6</h3><p>Chạy usability test và phỏng vấn; tổng hợp affinity map và kết quả SUS.</p></div>
+      <div class="card reveal"><h3>Tuần 7</h3><p>Sửa lỗi UX ưu tiên cao; tinh chỉnh nội dung lý do gợi ý.</p></div>
+      <div class="card reveal"><h3>Tuần 8</h3><p>Báo cáo Go/No-Go; thiết kế phương án A/B test cho Giai đoạn 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="roadmap" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06 · Roadmap &amp; Tầm nhìn</span>
+      <h2>Ba giai đoạn với cổng đánh giá rõ ràng</h2>
+      <p>Mỗi giai đoạn gắn một mục tiêu và bộ chỉ số gate; chỉ mở rộng khi giả thuyết lõi đạt ngưỡng.</p>
+    </div>
+    <div class="timeline">
+      <div class="phase reveal">
+        <span class="ph-tag">🟢 Giai đoạn 1 · MVP · Tuần 1–8</span>
+        <h3>Kiểm chứng giả thuyết minh bạch và kiểm soát</h3>
+        <p class="goal">Mục tiêu: người dùng vẫn dùng gợi ý sau khi được trao quyền kiểm soát.</p>
+        <ul>
+          <li><b>Biểu tượng giải thích lý do;</b> nút “Đã mua / Không quan tâm”; trang quản lý gợi ý; xem/xóa lịch sử; bật/tắt cá nhân hóa.</li>
+        </ul>
+        <div class="gate">🚪 Gate: bốn Leading đạt ngưỡng · SUS ≥ 75 · tác vụ thành công ≥ 80% · CTR giảm ≤ 5%</div>
+      </div>
+      <div class="phase p2 reveal">
+        <span class="ph-tag">🟡 Giai đoạn 2 · Nâng cấp trải nghiệm · Tuần 9–12</span>
+        <h3>Giảm thao tác thủ công, tăng mức độ liên quan</h3>
+        <p class="goal">Mục tiêu: người dùng quay lại sử dụng điều khiển ở các phiên sau.</p>
+        <ul>
+          <li>Tự động ẩn sản phẩm đã mua sau khi đơn thành công; gợi ý phụ kiện/sản phẩm liên quan.</li>
+          <li>Nút phản hồi “Gợi ý không phù hợp”; lưu lịch sử lý do đã xem; A/B test chính thức.</li>
+        </ul>
+        <div class="gate">🚪 Gate: CTR trong ±3% baseline; ≥ 30% người từng dùng điều khiển quay lại ở phiên sau</div>
+      </div>
+      <div class="phase p3 reveal">
+        <span class="ph-tag">🔵 Giai đoạn 3 · Mở rộng &amp; Tối ưu · Sau Tuần 12 (12–18 tháng)</span>
+        <h3>Kết hợp minh bạch với nâng cấp độ chính xác; hoàn thiện quyền riêng tư</h3>
+        <p class="goal">Mục tiêu: minh bạch trở thành khác biệt cạnh tranh dài hạn.</p>
+        <ul>
+          <li>Cài đặt mức độ cá nhân hóa theo danh mục; giải thích đa ngôn ngữ.</li>
+          <li>A/B test cải thiện thuật toán kèm lớp giải thích; bảng điều khiển quyền riêng tư đầy đủ: xuất dữ liệu, yêu cầu xóa tài khoản.</li>
+        </ul>
+        <div class="gate">🚪 Chỉ số dài hạn: trust score ≥ 4.2/5; tắt cá nhân hóa &lt; 2%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="learnings">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">07 · Bài học rút ra</span>
+      <h2>Tư duy PM đằng sau quyết định cắt MVP</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal" style="border-top:3px solid var(--green)">
+        <h3>✅ Điều đã làm tốt</h3>
+        <ul>
+          <li>Bắt đầu từ bằng chứng: 120 khảo sát + 8 phỏng vấn chắt còn ba insight; phân tích năm đối thủ để chỉ khoảng trống.</li>
+          <li>Ưu tiên đúng: tập trung hai nỗi đau cấp thiết nhất; cắt bốn nhóm tính năng hấp dẫn khỏi MVP.</li>
+          <li>Đo từ đầu: tách Leading/Lagging, đặt ngưỡng Go/No-Go; đo “dùng điều khiển và vẫn tương tác” chứ không chỉ số bấm.</li>
+          <li>Nghiệp vụ chặt: 10 quy tắc nghiệp vụ, ngoại lệ rõ ràng, 10 kịch bản UAT và user story kèm acceptance criteria.</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="border-top:3px solid var(--amber)">
+        <h3>⚠️ Sẽ cải thiện nếu làm lại</h3>
+        <ul>
+          <li>Đo baseline (CTR, thời gian phiên, tỷ lệ tắt cá nhân hóa) trước khi thiết kế, thay vì so trên ngưỡng giả định.</li>
+          <li>Tách bạch phỏng vấn hai nhóm tuổi ngay từ sớm — nhóm 26–40 nhạy cảm hơn rõ rệt.</li>
+          <li>Kiểm thử prototype với năm người dùng trước khi cam kết phát triển.</li>
+          <li>Ước lượng kỹ backend: dữ liệu lý do gợi ý cần schema riêng, độ trễ modal dưới 1 giây.</li>
+          <li>Tính accessibility và đa ngôn ngữ ngay trong design system thay vì để sau.</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="border-top:3px solid var(--blue-500)">
+        <h3>📌 Điều đã học</h3>
+        <ul>
+          <li>Người dùng không ghét cá nhân hóa — họ ghét sự mù mờ và mất kiểm soát (89% không tắt hẳn).</li>
+          <li>Minh bạch có thể là khác biệt cạnh tranh, không chỉ là yêu cầu tuân thủ.</li>
+          <li>Quyết định PM khó nhất là nói “không” với tính năng hấp dẫn; MVP nhỏ vẫn trả lời được giả thuyết lớn.</li>
+          <li>Lòng tin không đo bằng cảm nhận chủ quan, mà bằng hành vi tiếp tục tương tác sau khi được trao quyền kiểm soát.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote light reveal" style="margin-top:24px">
+      <p>Giá trị lớn nhất của hệ thống gợi ý không chỉ là độ chính xác, mà còn là <b>sự tin tưởng của người dùng</b>. MVP không thay đổi lõi thuật toán, mà tập trung vào lớp giao tiếp và quyền kiểm soát: giải thích lý do, cho ẩn sản phẩm không phù hợp, cho xem và xóa dữ liệu cá nhân hóa — bước đầu cân bằng giữa gợi ý thông minh và quyền riêng tư.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRD -->
+<section id="prd" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">08 · Phụ lục — PRD, User Stories &amp; UAT</span>
+      <h2>Tài liệu yêu cầu sản phẩm cho nhóm triển khai</h2>
+    </div>
+
+    <h3 style="margin-bottom:14px;font-size:17px">A.1 · Mục tiêu sản phẩm &amp; chỉ số</h3>
+    <div class="table-wrap reveal" style="margin-bottom:26px">
+      <table>
+        <thead><tr><th>Mục tiêu</th><th>Mô tả</th><th>Chỉ số đo lường</th></tr></thead>
+        <tbody>
+          <tr><td class="vendor">Tăng minh bạch</td><td>Người dùng hiểu rõ vì sao sản phẩm được gợi ý</td><td>Bấm xem lý do ≥ 8%</td></tr>
+          <tr><td class="vendor">Trao quyền kiểm soát</td><td>Dễ dàng điều chỉnh hoặc ẩn gợi ý không phù hợp</td><td>Dùng “Đã mua / Không quan tâm” ≥ 15%</td></tr>
+          <tr><td class="vendor">Tăng lòng tin</td><td>Cảm thấy an toàn với dữ liệu cá nhân hóa</td><td>Điểm hài lòng 3.2 → 4.0/5</td></tr>
+          <tr><td class="vendor">Không ảnh hưởng hiệu quả gợi ý</td><td>Gợi ý vẫn hữu ích sau khi người dùng điều chỉnh</td><td>CTR gợi ý giảm không quá 5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:14px;font-size:17px">A.2 · Sáu khối chức năng chính</h3>
+    <div class="grid-3">
+      <div class="card feat-card reveal"><h4>① Biểu tượng lý do gợi ý</h4><p class="rule"><b>Vị trí:</b> góc phải thẻ gợi ý, cạnh yêu thích/chia sẻ. <b>Quy tắc:</b> chỉ hiện với sản phẩm gợi ý hệ thống, không hiện với tìm kiếm trực tiếp/duyệt danh mục.</p></div>
+      <div class="card feat-card reveal"><h4>② Modal lý do đề xuất</h4><p class="rule">Thứ tự: đã xem tương tự → đã tìm từ khóa → hành vi người khác → xu hướng chung. <b>Tối đa 2 lý do</b>; đóng bằng nút, ngoài modal, phím Esc.</p></div>
+      <div class="card feat-card reveal"><h4>③ Nút Đã mua / Không quan tâm</h4><p class="rule">“Đã mua” ẩn 90 ngày, ưu tiên gợi ý phụ kiện; “Không quan tâm” ẩn vĩnh viễn, giảm trọng số nhãn liên quan; hoàn tác trong 10 phút.</p></div>
+      <div class="card feat-card reveal"><h4>④ Trang Quản lý gợi ý</h4><p class="rule">Tài khoản của tôi → Quản lý gợi ý; công tắc cá nhân hóa + ba loại dữ liệu; yêu cầu đăng nhập, khách vãng lai chuyển hướng đăng nhập.</p></div>
+      <div class="card feat-card reveal"><h4>⑤ Xem &amp; xóa lịch sử</h4><p class="rule">Tối đa 50 mục mới nhất; xóa từng mục hoặc toàn bộ theo loại; không ảnh hưởng đơn hàng/hóa đơn; mô hình cập nhật trong 15–30 phút.</p></div>
+      <div class="card feat-card reveal"><h4>⑥ Bật / tắt cá nhân hóa</h4><p class="rule">Tắt → gợi ý xu hướng chung; lịch sử vẫn lưu nhưng ngừng dùng; bật lại áp dụng dữ liệu cũ; đồng bộ mọi thiết bị cùng tài khoản.</p></div>
+    </div>
+
+    <h3 style="margin:28px 0 14px;font-size:17px">A.3 · 10 Quy tắc nghiệp vụ</h3>
+    <div class="table-wrap reveal" style="margin-bottom:26px">
+      <table>
+        <thead><tr><th>Mã</th><th>Quy tắc</th><th>Chi tiết</th></tr></thead>
+        <tbody>
+          <tr><td class="vendor">BR-001</td><td>Thứ tự ưu tiên lý do</td><td>Xem sản phẩm tương tự → Tìm từ khóa → Hành vi người khác → Xu hướng chung</td></tr>
+          <tr><td class="vendor">BR-002</td><td>Giới hạn lý do hiển thị</td><td>Tối đa 2 lý do/modal; nhiều hơn thì chọn 2 lý do mạnh nhất</td></tr>
+          <tr><td class="vendor">BR-003</td><td>Hiệu lực “Đã mua”</td><td>90 ngày; sau đó gợi ý lại loại sản phẩm, không trùng chính mặt hàng đã mua</td></tr>
+          <tr><td class="vendor">BR-004</td><td>Xóa dữ liệu không hoàn tác</td><td>Xác nhận 2 bước; dữ liệu xóa không khôi phục</td></tr>
+          <tr><td class="vendor">BR-005</td><td>Tắt cá nhân hóa không xóa dữ liệu</td><td>Lịch sử vẫn lưu, chỉ ngừng dùng; bật lại áp dụng dữ liệu cũ</td></tr>
+          <tr><td class="vendor">BR-006</td><td>Phạm vi áp dụng</td><td>Hiệu lực ngay phiên hiện tại; đồng bộ mọi thiết bị cùng tài khoản</td></tr>
+          <tr><td class="vendor">BR-007</td><td>Giới hạn xóa toàn bộ</td><td>Tối đa 1 lần mỗi giờ, tránh lạm dụng</td></tr>
+          <tr><td class="vendor">BR-008</td><td>Ẩn “Không quan tâm”</td><td>Ẩn trên toàn thiết bị; không áp dụng cho tìm kiếm trực tiếp/danh mục duyệt tay</td></tr>
+          <tr><td class="vendor">BR-009</td><td>Quyền truy cập trang quản lý</td><td>Yêu cầu đăng nhập; chưa đăng nhập chuyển hướng kèm thông báo hướng dẫn</td></tr>
+          <tr><td class="vendor">BR-010</td><td>Tương thích dữ liệu cũ</td><td>Không đổi cách thu thập dữ liệu hiện có; chỉ bổ sung quyền xem/xóa</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>A.4 · Yêu cầu phi chức năng</h3>
+        <ul>
+          <li><b>Hiệu năng:</b> modal lý do mở ≤ 1 giây; danh sách lịch sử tải ≤ 2 giây.</li>
+          <li><b>Bảo mật:</b> chỉ chủ tài khoản xem/xóa dữ liệu cá nhân hóa của mình.</li>
+          <li><b>Tương thích:</b> trình duyệt di động và máy tính; iOS và Android.</li>
+          <li><b>Dữ liệu:</b> tuân thủ bảo vệ dữ liệu cá nhân VN; thông báo rõ mục đích sử dụng.</li>
+          <li><b>Ngôn ngữ:</b> tiếng Việt trước, mở rộng tiếng Anh sau.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>A.5 · Ngoại lệ &amp; trường hợp đặc biệt</h3>
+        <ul>
+          <li><b>Chưa có dữ liệu:</b> “Chưa có dữ liệu hoạt động. Khi bạn xem hoặc tìm kiếm sản phẩm, thông tin sẽ xuất hiện ở đây.”</li>
+          <li><b>Dữ liệu tạm thời không khả dụng:</b> ẩn tạm biểu tượng lý do, không lộ lỗi; thử lại sau 30 giây.</li>
+          <li><b>Sản phẩm đã bị gỡ:</b> lịch sử vẫn hiển thị nhưng không bấm được; ghi chú “Không còn khả dụng”.</li>
+          <li><b>Đăng xuất giữa phiên:</b> thay đổi chưa lưu sẽ mất; nhắc trước khi đăng xuất nếu còn thay đổi chưa lưu.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 14px;font-size:17px">B · User Stories &amp; Acceptance Criteria</h3>
+    <div class="grid-3">
+      <div class="story reveal"><div class="us">US-01 · P0</div><h4>Xem lý do sản phẩm được gợi ý</h4><ul><li>Biểu tượng lý do ở góc thẻ gợi ý; không hiện với tìm kiếm/danh mục thủ công.</li><li>Bấm mở modal ngay, không tải lại trang; tối đa 2 lý do.</li><li>Thứ tự: đã xem tương tự → đã tìm từ khóa → người khác xem → xu hướng chung.</li><li>Không dữ liệu: “Dựa trên xu hướng mua sắm phổ biến trong danh mục này.”</li></ul></div>
+      <div class="story reveal"><div class="us">US-02 · P0</div><h4>Đánh dấu Đã mua / Không quan tâm</h4><ul><li>Menu hành động trên thẻ với hai tùy chọn chính.</li><li>“Đã mua”: biến mất ngay; không gợi lại chính sản phẩm trong 90 ngày.</li><li>“Không quan tâm”: ẩn vĩnh viễn khỏi gợi ý.</li><li>Thông báo xác nhận; hoàn tác trong 10 phút.</li></ul></div>
+      <div class="story reveal"><div class="us">US-03 · P0</div><h4>Truy cập trang Quản lý gợi ý</h4><ul><li>Đường dẫn rõ: Tài khoản của tôi → Quản lý gợi ý.</li><li>Chưa đăng nhập: chuyển hướng trang đăng nhập kèm thông báo.</li><li>Hiển thị công tắc và ba loại dữ liệu; mỗi loại có “Xem chi tiết”.</li><li>Bố cục rõ trên cả di động và máy tính.</li></ul></div>
+      <div class="story reveal"><div class="us">US-04 · P0</div><h4>Xem và xóa lịch sử cá nhân hóa</h4><ul><li>Mới nhất trên đầu; tối đa 50 mục; mỗi mục có ảnh, tên/từ khóa, thời gian, nút xóa.</li><li>Xóa từng mục có xác nhận; xóa toàn bộ có cảnh báo hai bước, không khôi phục.</li><li>Sau xóa: “Đã xóa. Gợi ý sẽ được điều chỉnh trong vài phút tới.”</li><li>Không ảnh hưởng đơn hàng/hóa đơn; chặn xóa lần thứ hai trong 1 giờ; danh sách trống báo “Chưa có dữ liệu hoạt động”.</li></ul></div>
+      <div class="story reveal"><div class="us">US-05 · P1</div><h4>Bật / tắt cá nhân hóa</h4><ul><li>Công tắc đầu trang Quản lý; mặc định Bật.</li><li>Tắt: hộp xác nhận ảnh hưởng; gợi ý chuyển xu hướng chung.</li><li>Tắt không xóa lịch sử, chỉ ngừng sử dụng; bật lại có thông báo.</li><li>Hiệu lực ngay phiên hiện tại; đồng bộ mọi thiết bị cùng tài khoản.</li></ul></div>
+    </div>
+
+    <h3 style="margin:28px 0 14px;font-size:17px">C · UAT Test Cases — 10 kịch bản</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Mã</th><th>Kịch bản</th><th>Kết quả mong đợi chính</th></tr></thead>
+        <tbody>
+          <tr><td class="vendor">TC-01</td><td>Xem lý do gợi ý sản phẩm</td><td>Biểu tượng chỉ ở thẻ gợi ý; modal mở tức thì; 1–2 lý do rõ ràng; đóng bằng nút/ngoài/Esc</td></tr>
+          <tr><td class="vendor">TC-02</td><td>Đánh dấu sản phẩm Đã mua</td><td>Sản phẩm biến mất ngay; không xuất hiện lại; tuân quy tắc 90 ngày với sản phẩm cùng loại</td></tr>
+          <tr><td class="vendor">TC-03</td><td>Đánh dấu Không quan tâm</td><td>Ẩn ngay, vắng ở mọi khối gợi ý nhưng vẫn tìm thấy bằng tìm kiếm trực tiếp</td></tr>
+          <tr><td class="vendor">TC-04</td><td>Truy cập trang Quản lý khi đã đăng nhập</td><td>Đường dẫn rõ; hiển thị công tắc và ba loại dữ liệu; rõ trên di động và máy tính</td></tr>
+          <tr><td class="vendor">TC-05</td><td>Truy cập trang Quản lý khi chưa đăng nhập</td><td>Chuyển hướng trang đăng nhập kèm thông báo hướng dẫn</td></tr>
+          <tr><td class="vendor">TC-06</td><td>Xem chi tiết lịch sử cá nhân hóa</td><td>Mới nhất trên đầu, tối đa 50 mục; đủ thông tin; trạng thái trống báo “Chưa có dữ liệu hoạt động”</td></tr>
+          <tr><td class="vendor">TC-07</td><td>Xóa từng mục trong lịch sử</td><td>Hộp xác nhận; Hủy không đổi dữ liệu; Xác nhận xóa ngay; danh sách cập nhật tự động</td></tr>
+          <tr><td class="vendor">TC-08</td><td>Xóa toàn bộ lịch sử</td><td>Cảnh báo hai bước; xóa thành công kèm thông báo; không ảnh hưởng đơn hàng; chặn lần xóa thứ hai trong 1 giờ</td></tr>
+          <tr><td class="vendor">TC-09</td><td>Tắt cá nhân hóa gợi ý</td><td>Cảnh báo rõ ảnh hưởng; tắt thành công; gợi ý sang xu hướng chung; lịch sử vẫn còn nhưng ngừng dùng</td></tr>
+          <tr><td class="vendor">TC-10</td><td>Bật lại và đồng bộ đa thiết bị</td><td>Cài đặt đồng bộ hai chiều giữa thiết bị; bật lại kèm thông báo xác nhận</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal" style="margin-top:12px;color:var(--muted);font-size:13.5px">Ghi chú: 10/10 kịch bản đạt theo thiết kế là kết quả kỳ vọng của bộ kịch bản, chưa phải kết quả chạy thực tế trên hệ thống thật.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="logo">ev</span><span>eveal</span></div>
+    <p>Product Manager Case Study · Hệ gợi ý minh bạch &amp; kiểm soát trên sàn TMĐT · 12 tuần</p>
+    <p>Case study học tập; số liệu và kế hoạch kiểm thử là minh họa, chưa triển khai thực tế.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('show'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  },{threshold:0.05, rootMargin:'0px 0px 400px 0px'});
+  els.forEach(function(el){ io.observe(el); });
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('show'); }); }, 500);
+})();
+</script>
+</body>
+</html>
